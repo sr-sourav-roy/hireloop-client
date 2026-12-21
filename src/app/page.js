@@ -1,7 +1,7 @@
 export default function Home() {
   return (
-    <di>
+    <div className="h-[500]">
       <h1>Home page</h1>
-    </di>
+    </div>
   );
 }
