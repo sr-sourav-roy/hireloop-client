@@ -2,9 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { signOut, useSession } from "@/lib/auth-client";
+import { Button } from "@heroui/react";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { data: session, isPending } = useSession();
+  // console.log("data use client", session, "use pending", isPending);
+  const user = session?.user;
+
+  const handleSignOut = async () => {
+    await signOut();
+  };
 
   const navLinks = [
     {
@@ -50,12 +59,21 @@ const Navbar = () => {
           <div className="h-7 w-px bg-white/20" />
 
           {/* Sign In */}
-          <Link
-            href="/login"
-            className="text-sm font-medium text-violet-400 transition hover:text-violet-300"
-          >
-            Sign In
-          </Link>
+          {user ? (
+            <>
+              {user.name}!
+              <Button onClick={handleSignOut} variant="ghost">
+                Sig Out
+              </Button>
+            </>
+          ) : (
+            <Link
+              href="/auth/signup"
+              className="text-sm font-medium text-violet-400 transition hover:text-violet-300"
+            >
+              Sign In
+            </Link>
+          )}
 
           {/* Get Started */}
           <Link

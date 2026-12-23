@@ -1,5 +1,7 @@
 import { Card } from "@heroui/react";
 import { Briefcase, Factory, Person, Star } from "@gravity-ui/icons";
+import Hero from "@/componets/Hero";
+import JobsSection from "./JobSection";
 
 const stats = [
   {
@@ -31,6 +33,10 @@ const stats = [
 export default function GlobalStats() {
   return (
     <section className="relative isolate min-h-[480px] overflow-hidden bg-[#17151b] py-10 sm:min-h-[520px]">
+      {/* hero section */}
+      <section className="mb-50">
+        <Hero></Hero>
+      </section>
       {/* Globe Background */}
       <div
         className="absolute inset-0 -z-20 bg-cover bg-center bg-no-repeat opacity-90"
@@ -49,7 +55,7 @@ export default function GlobalStats() {
       <div className="mx-auto flex min-h-[480px] max-w-7xl flex-col justify-between px-5 pb-8 pt-28 sm:min-h-[520px] sm:px-8 sm:pb-10 sm:pt-36">
         {/* Heading */}
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-2xl font-semibold leading-snug tracking-tight text-gray-300 drop-shadow-lg">
+          <h2 className="text-3xl font-semibold leading-snug tracking-tight text-gray-300 drop-shadow-lg">
             Assisting over <span className="text-gray-300">15,000</span> job
             seekers
             <br />
@@ -89,5 +95,6 @@ export default function GlobalStats() {
         </div>
       </div>
     </section>
+    
   );
 }
