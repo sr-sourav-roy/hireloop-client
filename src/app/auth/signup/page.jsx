@@ -13,6 +13,7 @@ import {
   Spinner,
   TextField,
 } from "@heroui/react";
+import { Description, Radio, RadioGroup } from "@heroui/react";
 import { Envelope, Eye, EyeSlash, Lock, Person } from "@gravity-ui/icons";
 import { authClient } from "@/lib/auth-client";
 
@@ -23,6 +24,7 @@ export default function AuthForm({ initialMode = "signup" }) {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [role, setRole] = useState("seeker");
 
   const isSignUp = mode === "signup";
 
@@ -48,6 +50,7 @@ export default function AuthForm({ initialMode = "signup" }) {
         ? await authClient.signUp.email({
             name: String(values.get("name")).trim(),
             email,
+            role,
             password,
           })
         : await authClient.signIn.email({ email, password });
@@ -188,6 +191,34 @@ export default function AuthForm({ initialMode = "signup" }) {
               </InputGroup>
               <FieldError />
             </TextField>
+
+            {/* role selection */}
+            <div className="flex flex-col gap-4">
+              <Label>Subscription plan</Label>
+              <RadioGroup
+                defaultValue="seeker"
+                onChange={(value) => setRole(value)}
+                name="role"
+                orientation="horizontal"
+              >
+                <Radio value="seeker">
+                  <Radio.Content>
+                    <Radio.Control>
+                      <Radio.Indicator />
+                    </Radio.Control>
+                    Job Seeker
+                  </Radio.Content>
+                </Radio>
+                <Radio value="recruiter">
+                  <Radio.Content>
+                    <Radio.Control>
+                      <Radio.Indicator />
+                    </Radio.Control>
+                    Recruiter
+                  </Radio.Content>
+                </Radio>
+              </RadioGroup>
+            </div>
 
             <Button type="submit" fullWidth isPending={isLoading}>
               {isLoading && <Spinner color="current" size="sm" />}

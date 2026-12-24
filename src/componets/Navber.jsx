@@ -8,7 +8,7 @@ import { Button } from "@heroui/react";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { data: session, isPending } = useSession();
-  // console.log("data use client", session, "use pending", isPending);
+  console.log("data use client", session, "use pending", isPending);
   const user = session?.user;
 
   const handleSignOut = async () => {
